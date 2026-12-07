@@ -10,8 +10,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:680px;margin:0 auto;padding:16px}
-h1{font-size:1.15rem;margin:0 0 12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+h1{font-size:1.7rem;line-height:1.25;text-align:center;margin:8px 0 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;justify-content:center}
 button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
 button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
@@ -589,11 +589,12 @@ function theoryView(v){
 
 function curTheme(){var t=document.documentElement.getAttribute('data-theme');return t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function toggleTheme(){var n=curTheme()=='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}render()}
+try{var _t=localStorage.getItem('theme');if(_t)document.documentElement.setAttribute('data-theme',_t)}catch(e){}
 function render(){
   var l=S.l;document.documentElement.lang=L[l];
   el('title').textContent=U.title[l];el('note').textContent=U.note[l];
   el('langs').innerHTML='';LN.forEach(function(n,k){el('langs').appendChild(btn(n,k==l,function(){S.l=k;render()}))});
-  el('langs').appendChild(btn(curTheme()=='dark'?'☀ Світла':'☾ Темна',false,toggleTheme));
+  el('langs').appendChild(btn(curTheme()=='dark'?(l==0?'☀ Світла':'☀ Jasny'):(l==0?'☾ Темна':'☾ Ciemny'),false,toggleTheme));
   el('tabs').innerHTML='';U.tabs[l].forEach(function(n,k){el('tabs').appendChild(btn(n,k==S.tab,function(){S.tab=k;render()}))});
   var v=el('view');v.innerHTML='';
   if(S.tab==0){
@@ -633,3 +634,5 @@ render();
 </script>
 </body>
 </html>
+
+</body></html>
